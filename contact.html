@@ -221,15 +221,15 @@
           </div>
 
           <button type="submit" class="btn btn-primary submit-btn" id="submitBtn">
-            ✉️ Send Message
+            Send Message
           </button>
 
           <div class="success-msg" id="successMsg">
-            ✅ <strong>Message sent successfully!</strong><br>
+            <strong>Message sent successfully!</strong><br>
             Thank you for reaching out. Your message has been delivered to our team and we'll get back to you within 2 business days.
           </div>
           <div class="error-msg" id="errorMsg">
-            ❌ <strong>Failed to send message.</strong><br>
+            <strong>Failed to send message.</strong><br>
             Please try again or contact us directly at <strong>abstergelacrimasafrica.uganda@gmail.com</strong> or call <strong>+(256) 76 046 4746</strong>.
           </div>
         </form>
@@ -247,22 +247,22 @@
     <p class="section-sub">There are many ways to contribute to wiping away the tears of Africa.</p>
     <div class="programs-grid">
       <div class="card">
-        <div class="card__icon card__icon--gold" style="font-size:28px;">🙋</div>
+        <div class="card__icon card__icon--gold" style="font-size:28px;"></div>
         <h3 style="font-size:17px;margin-bottom:10px;">Volunteer</h3>
         <p style="font-size:14px;color:#666;line-height:1.8;">Contribute your time and skills as a community, skilled, project, or peer educator volunteer.</p>
       </div>
       <div class="card">
-        <div class="card__icon card__icon--green" style="font-size:28px;">🎒</div>
+        <div class="card__icon card__icon--green" style="font-size:28px;"></div>
         <h3 style="font-size:17px;margin-bottom:10px;">Intern With Us</h3>
         <p style="font-size:14px;color:#666;line-height:1.8;">Gain real-world experience through academic, professional, industrial, or field internship placements.</p>
       </div>
       <div class="card">
-        <div class="card__icon card__icon--navy" style="font-size:28px;">🤝</div>
+        <div class="card__icon card__icon--navy" style="font-size:28px;"></div>
         <h3 style="font-size:17px;margin-bottom:10px;">Partner With Us</h3>
         <p style="font-size:14px;color:#666;line-height:1.8;">NGOs, companies, academic institutions, and government bodies are welcome to partner with us.</p>
       </div>
       <div class="card">
-        <div class="card__icon card__icon--gold" style="font-size:28px;">💛</div>
+        <div class="card__icon card__icon--gold" style="font-size:28px;"></div>
         <h3 style="font-size:17px;margin-bottom:10px;">Donate</h3>
         <p style="font-size:14px;color:#666;line-height:1.8;">Support our programs via Mobile Money, card, or bank transfer. <a href="donate.html" style="color:var(--green);font-weight:600;">Donate here →</a></p>
       </div>
@@ -347,7 +347,7 @@
     try {
       await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
       document.getElementById('successMsg').innerHTML =
-        '✅ <strong>Message sent successfully!</strong><br>' +
+        '<strong>Message sent successfully!</strong><br>' +
         'Thank you, ' + fname + '! Your message has been delivered to our team and we\'ll get back to you within 2 business days.';
       document.getElementById('successMsg').style.display = 'block';
       this.reset();
