@@ -3,324 +3,290 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Our Programs — Absterge Lacrimas Africa Uganda Limited</title>
-  <link rel="icon" type="image" href="assets/logo.jpg">
+  <title>Our Programmes — Absterge Lacrimas Africa Uganda Limited</title>
   <link rel="stylesheet" href="main.css">
   <style>
-    /* Program photo sliders */
-    .program-detail__img {
-      background: var(--navy);
+    /* ===== Programmes overview ===== */
+    [id] { scroll-margin-top: 100px; }
+    .pg-hero {
+      position: relative;
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(26,45,90,0.94) 0%, rgba(26,45,90,0.78) 42%, rgba(26,45,90,0.12) 100%),
+        url('assets/program1-1.jpg') center 38% / cover no-repeat;
+      padding: 72px 0 80px;
+    }
+    .pg-hero__text { max-width: 540px; }
+    .pg-hero h1 { color: var(--white); font-size: clamp(30px,4.6vw,48px); line-height: 1.18; margin-bottom: 18px; }
+    .pg-hero h1 span { color: var(--gold); display: block; }
+    .pg-hero p { color: rgba(255,255,255,0.88); font-size: 17px; margin-bottom: 26px; }
+    .pg-hero__btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .pg-hero__btns .btn { padding: 11px 22px; border-radius: 999px; font-size: 14px; }
+
+    .pg-impact {
+      position: relative;
+      margin-top: -34px;
+      background: var(--white);
+      border-radius: 14px;
       box-shadow: var(--shadow);
-      position: relative;
-      display: block;
-    }
-    .slider {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      touch-action: pan-y;
-    }
-    .slider__track {
-      display: flex;
-      height: 100%;
-      transition: transform 0.6s ease;
-    }
-    .slider__slide {
-      flex: 0 0 100%;
-      height: 100%;
-      overflow: hidden;
-    }
-    .slider__slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-    .slider__btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 38px;
-      height: 38px;
-      border: none;
-      border-radius: 50%;
-      background: rgba(26,45,90,0.65);
-      color: #fff;
-      font-size: 22px;
-      line-height: 1;
-      cursor: pointer;
-      display: flex;
+      border: 1px solid #efe7d6;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr 1fr;
       align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transition: opacity 0.25s, background 0.25s;
-      z-index: 2;
     }
-    .slider:hover .slider__btn,
-    .slider__btn:focus-visible { opacity: 1; }
-    .slider__btn:hover { background: var(--gold); color: var(--navy); }
-    .slider__btn--prev { left: 12px; }
-    .slider__btn--next { right: 12px; }
-    .slider__dots {
-      position: absolute;
-      bottom: 12px;
-      left: 0;
-      right: 0;
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      z-index: 2;
+    .pg-impact > div { padding: 20px 22px; display: flex; align-items: center; gap: 14px; }
+    .pg-impact > div + div { border-left: 1px solid #e9e2d2; }
+    .pg-impact__title { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--navy); font-size: 20px; line-height: 1.25; }
+    .pg-impact__icon { font-size: 34px; line-height: 1; }
+    .pg-impact b { display: block; font-family: 'Playfair Display', serif; font-size: 32px; color: var(--navy); line-height: 1; }
+    .pg-impact small { display: block; font-size: 13px; color: #666; line-height: 1.35; margin-top: 4px; }
+
+    .pg-heading { display: flex; align-items: center; gap: 18px; justify-content: center; margin: 56px 0 30px; }
+    .pg-heading::before, .pg-heading::after { content: ""; height: 2px; background: var(--green); flex: 0 1 140px; }
+    .pg-heading h2 { font-size: clamp(26px,3.4vw,34px); }
+
+    .pg-group { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 18px; margin: 8px 0 22px; }
+    .pg-label { display: inline-block; color: var(--white); font-family: 'Playfair Display', serif; font-weight: 700; font-size: 20px; padding: 7px 24px; border-radius: 999px; background: var(--green); }
+    .pg-label--navy { background: var(--navy); }
+    .pg-group em { color: var(--navy); font-size: 17px; font-family: 'Playfair Display', serif; }
+
+    .pg-grid { display: grid; gap: 22px; }
+    .pg-grid--3 { grid-template-columns: repeat(3, 1fr); }
+    .pg-grid--4 { grid-template-columns: repeat(4, 1fr); }
+    .pg-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      text-align: center;
+      transition: transform .25s, box-shadow .25s;
     }
-    .slider__dot {
-      width: 10px;
-      height: 10px;
-      padding: 0;
-      border: none;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.55);
-      cursor: pointer;
-      transition: background 0.25s, transform 0.25s;
+    .pg-card:hover { transform: translateY(-4px); box-shadow: 0 10px 32px rgba(26,45,90,0.18); }
+    .pg-card__img { height: 170px; overflow: hidden; background: var(--navy); }
+    .pg-grid--4 .pg-card__img { height: 128px; }
+    .pg-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+    .pg-card:hover .pg-card__img img { transform: scale(1.05); }
+    .pg-card__body { padding: 16px 14px 18px; display: flex; flex-direction: column; align-items: center; flex: 1; gap: 8px; }
+    .pg-card h3 { font-size: 17px; line-height: 1.3; }
+    .pg-grid--4 .pg-card h3 { font-size: 15px; }
+    .pg-card p { font-size: 13.5px; color: #555; line-height: 1.5; }
+    .pg-pill {
+      display: inline-flex; align-items: center; gap: 7px; justify-content: center;
+      background: var(--green); color: var(--white); font-weight: 600; font-size: 14px;
+      padding: 7px 20px; border-radius: 999px; margin-top: auto;
     }
-    .slider__dot.is-active { background: var(--gold); transform: scale(1.25); }
-    @media (max-width: 768px) {
-      .program-detail__img { height: 240px; }
-      .slider__btn { opacity: 1; width: 34px; height: 34px; }
+    .pg-pill--navy { background: var(--navy); font-size: 12.5px; padding: 8px 14px; border-radius: 14px; line-height: 1.3; width: 100%; max-width: 230px; }
+    .pg-more { font-size: 13.5px; font-weight: 600; color: var(--navy); transition: color .2s, gap .2s; display: inline-flex; gap: 6px; }
+    .pg-more:hover { color: var(--green); gap: 10px; }
+
+    .pg-cta { margin-top: 64px; background: linear-gradient(120deg, #2E7D32 0%, #1f6a25 100%); color: var(--white); position: relative; overflow: hidden; }
+    .pg-cta::after { content: "🌿"; position: absolute; right: -10px; bottom: -34px; font-size: 150px; opacity: .18; }
+    .pg-cta__in { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 36px 24px; position: relative; z-index: 1; }
+    .pg-cta__icon { font-size: 52px; line-height: 1; }
+    .pg-cta__txt { flex: 1 1 320px; }
+    .pg-cta h2 { color: var(--white); font-size: clamp(22px,3vw,30px); margin-bottom: 6px; }
+    .pg-cta p { color: rgba(255,255,255,.9); font-size: 15px; }
+    .pg-cta .btn { background: var(--white); color: var(--green); border-radius: 999px; border-color: var(--white); }
+    .pg-cta .btn:hover { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+
+    @media (max-width: 1000px) {
+      .pg-grid--4 { grid-template-columns: repeat(2, 1fr); }
+      .pg-impact { grid-template-columns: 1fr 1fr; }
+      .pg-impact > div:nth-child(3) { border-left: none; }
+      .pg-impact > div:nth-child(n+3) { border-top: 1px solid #e9e2d2; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .slider__track { transition: none; }
+    @media (max-width: 760px) {
+      .pg-grid--3 { grid-template-columns: 1fr; }
+      .pg-hero { padding: 52px 0 64px; background-position: 70% 38%; }
+      .pg-heading::before, .pg-heading::after { flex-basis: 40px; }
+    }
+    @media (max-width: 520px) {
+      .pg-grid--4 { grid-template-columns: 1fr; }
+      .pg-impact { grid-template-columns: 1fr; }
+      .pg-impact > div + div { border-left: none; border-top: 1px solid #e9e2d2; }
     }
   </style>
 </head>
 <body>
 
-<section class="page-hero">
+<!-- Navbar injected by shared.js -->
+
+<section class="pg-hero">
   <div class="container">
-    <div class="breadcrumb">
-      <a href="index.html">Home</a>
-      <span>/</span>
-      <span>Programs</span>
-    </div>
-    <h1>Our Core Programs</h1>
-    <p>Four integrated program areas targeting the root causes of poverty and vulnerability across Uganda.</p>
-  </div>
-</section>
-
-<!-- Intro -->
-<section class="section section--alt">
-  <div class="container" style="text-align:center;max-width:720px;">
-    <span class="tag">Systematic Focus</span>
-    <h2 class="section-title">Integrated Community Development</h2>
-    <p style="font-size:16px;color:#555;line-height:1.9;">Our programs are designed to strengthen community resilience, improve access to opportunities, and empower local people to take ownership of their development processes. Each area is interconnected — education enables livelihoods, health enables education, and the environment sustains them all.</p>
-  </div>
-</section>
-
-<!-- Program 1: Education -->
-<section class="section" id="education">
-  <div class="container">
-    <div class="program-detail">
-      <div class="program-detail__img">
-          <div class="slider" aria-roledescription="carousel" aria-label="Child Development &amp; Education photos">
-            <div class="slider__track">
-            <div class="slider__slide"><img src="assets/program1-1.jpg" alt="Pupils cheering in front of their school: “Our School, Our Future”" style="object-position:50% 62%;" loading="lazy"></div>
-            <div class="slider__slide"><img src="assets/program1-2.jpg" alt="Children waving outside a classroom block" style="object-position:50% 45%;" loading="lazy"></div>
-            <div class="slider__slide"><img src="assets/program1-3.jpg" alt="A facilitator with a school full of excited pupils" style="object-position:40% 50%;" loading="lazy"></div>
-            </div>
-            <button class="slider__btn slider__btn--prev" type="button" aria-label="Previous photo">&#8249;</button>
-            <button class="slider__btn slider__btn--next" type="button" aria-label="Next photo">&#8250;</button>
-            <div class="slider__dots"></div>
-          </div>
-        </div>
-      <div class="program-detail__text">
-        <span class="tag">Program 1</span>
-        <div class="gold-line"></div>
-        <h2>Child Development &amp; Education</h2>
-        <p style="font-size:15px;color:#555;line-height:1.9;margin-bottom:8px;"><strong>Focus:</strong> Ending child poverty through access to quality education and holistic support.</p>
-        <ul>
-          <li>Child sponsorship programs covering education, nutrition, and protection</li>
-          <li>Support to schools — learning materials, infrastructure, teacher support</li>
-          <li>AgriSTEM initiatives: school gardens and agricultural learning for sustainability</li>
-          <li>Early childhood development (ECD) programs</li>
-          <li>Scholarships and retention programs for vulnerable children</li>
-          <li>Child protection and rights awareness campaigns</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Program 2: Youth -->
-    <div class="program-detail" id="youth">
-      <div class="program-detail__img">
-          <div class="slider" aria-roledescription="carousel" aria-label="Youth Empowerment, Vocational Skills &amp; Entrepreneurship photos">
-            <div class="slider__track">
-            <div class="slider__slide"><img src="assets/program2-1.jpg" alt="Community members attending a training session" style="object-position:30% 62%;" loading="lazy"></div>
-            <div class="slider__slide"><img src="assets/program2-2.jpg" alt="Piggery project supporting household income" style="object-position:50% 55%;" loading="lazy"></div>
-            <div class="slider__slide"><img src="assets/program2-3.jpg" alt="A youth farmer in his vegetable garden" style="object-position:45% 40%;" loading="lazy"></div>
-            </div>
-            <button class="slider__btn slider__btn--prev" type="button" aria-label="Previous photo">&#8249;</button>
-            <button class="slider__btn slider__btn--next" type="button" aria-label="Next photo">&#8250;</button>
-            <div class="slider__dots"></div>
-          </div>
-        </div>
-      <div class="program-detail__text">
-        <span class="tag">Program 2</span>
-        <div class="gold-line"></div>
-        <h2>Youth Empowerment, Vocational Skills &amp; Entrepreneurship</h2>
-        <p style="font-size:15px;color:#555;line-height:1.9;margin-bottom:8px;"><strong>Focus:</strong> Equipping young people and women with practical skills and leadership capacity.</p>
-        <ul>
-          <li>Vocational training in tailoring, carpentry, ICT, mechanics, and more</li>
-          <li>Entrepreneurship development and small business support</li>
-          <li>Financial literacy and savings groups (VSLA models)</li>
-          <li>Leadership and civic engagement training</li>
-          <li>Innovation hubs and mentorship programs</li>
-          <li>Job readiness and employability skills</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Program 3: Health -->
-    <div class="program-detail" id="health">
-      <div class="program-detail__img">
-          <div class="slider" aria-roledescription="carousel" aria-label="Health, HIV/AIDS Awareness &amp; Community Wellbeing photos">
-            <div class="slider__track">
-            <div class="slider__slide"><img src="assets/program3-1.jpg" alt="Community members preparing a garden bed" style="object-position:50% 55%;" loading="lazy"></div>
-            <div class="slider__slide"><img src="assets/program3-2.jpg" alt="Community discussion held under a tree" style="object-position:50% 45%;" loading="lazy"></div>
-            <div class="slider__slide"><img src="assets/program3-3.jpg" alt="Community members gathered for a group photo" style="object-position:50% 48%;" loading="lazy"></div>
-            </div>
-            <button class="slider__btn slider__btn--prev" type="button" aria-label="Previous photo">&#8249;</button>
-            <button class="slider__btn slider__btn--next" type="button" aria-label="Next photo">&#8250;</button>
-            <div class="slider__dots"></div>
-          </div>
-        </div>
-      <div class="program-detail__text">
-        <span class="tag">Program 3</span>
-        <div class="gold-line"></div>
-        <h2>Health, HIV/AIDS Awareness &amp; Community Wellbeing</h2>
-        <p style="font-size:15px;color:#555;line-height:1.9;margin-bottom:8px;"><strong>Focus:</strong> Improving health outcomes through prevention, education, and access.</p>
-        <ul>
-          <li>HIV/AIDS awareness, prevention, and stigma reduction</li>
-          <li>Sexual and reproductive health education (SRHR)</li>
-          <li>Maternal and child health support</li>
-          <li>Community health outreach and screenings</li>
-          <li>Nutrition programs for children and mothers</li>
-          <li>Water, sanitation, and hygiene (WASH) initiatives</li>
-          <li>Mental health and psychosocial support</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Program 4: Environment -->
-    <div class="program-detail" id="environment">
-      <div class="program-detail__img">
-          <div class="slider" aria-roledescription="carousel" aria-label="Environment, Agriculture &amp; Climate Resilience photos">
-            <div class="slider__track">
-            <div class="slider__slide"><img src="assets/program4-1.jpg" alt="Cabbage garden mulched with straw" style="object-position:50% 62%;" loading="lazy"></div>
-            <div class="slider__slide"><img src="assets/program4-2.jpg" alt="Installing a borehole pump for clean water" style="object-position:50% 45%;" loading="lazy"></div>
-            <div class="slider__slide"><img src="assets/program4-3.jpg" alt="Constructing a protected water point" style="object-position:50% 55%;" loading="lazy"></div>
-            </div>
-            <button class="slider__btn slider__btn--prev" type="button" aria-label="Previous photo">&#8249;</button>
-            <button class="slider__btn slider__btn--next" type="button" aria-label="Next photo">&#8250;</button>
-            <div class="slider__dots"></div>
-          </div>
-        </div>
-      <div class="program-detail__text">
-        <span class="tag">Program 4</span>
-        <div class="gold-line"></div>
-        <h2>Environment, Agriculture &amp; Climate Resilience</h2>
-        <p style="font-size:15px;color:#555;line-height:1.9;margin-bottom:8px;"><strong>Focus:</strong> Promoting sustainable livelihoods and environmental protection.</p>
-        <ul>
-          <li>Climate-smart agriculture and farmer training</li>
-          <li>Tree planting and reforestation programs</li>
-          <li>Sustainable land use and soil conservation</li>
-          <li>Food security and household resilience programs</li>
-          <li>Renewable energy promotion — clean cooking and solar solutions</li>
-          <li>Community awareness on climate change adaptation</li>
-        </ul>
+    <div class="pg-hero__text">
+      <h1>Creating Opportunities. Restoring Dignity. <span>Transforming Communities.</span></h1>
+      <p>Absterge Lacrimas Africa Uganda Limited (ALA Uganda) is committed to improving the lives of vulnerable children, families and underserved communities.</p>
+      <div class="pg-hero__btns">
+        <a href="donate.html" class="btn btn-green">👨‍👩‍👧 Sponsor a Child</a>
+        <a href="donate.html" class="btn btn-primary">🤝 Support Our Programmes</a>
+        <a href="contact.html" class="btn btn-outline">Partner With Us</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Disability & Research -->
-<section class="section section--green">
-  <div class="container">
-    <span class="tag">Additional Focus Areas</span>
-    <h2 class="section-title">Disability Inclusion &amp; Research</h2>
-    <p class="section-sub">Two cross-cutting priorities embedded across all our programs.</p>
-    <div class="programs-grid">
-      <div class="card">
-        <div class="card__icon card__icon--navy" style="font-size:28px;">♿</div>
-        <h3 style="font-size:18px;margin-bottom:12px;">Disability Inclusion</h3>
-        <p style="font-size:14px;color:#555;line-height:1.8;">Promoting inclusion and equal opportunities for persons with disabilities through accessible services, inclusive education, livelihood opportunities, and strengthened community-based protection and advocacy systems.</p>
-      </div>
-      <div class="card">
-        <div class="card__icon card__icon--gold" style="font-size:28px;">🔬</div>
-        <h3 style="font-size:18px;margin-bottom:12px;">Research, Innovation &amp; Learning</h3>
-        <p style="font-size:14px;color:#555;line-height:1.8;">Generating evidence-based solutions and strengthening program effectiveness through research, data collection, innovation, and knowledge sharing that informs policy and improves interventions.</p>
-      </div>
-    </div>
+<div class="container">
+  <div class="pg-impact" aria-label="Our impact at a glance">
+    <div><span class="pg-impact__title">Our Impact<br>at a Glance</span></div>
+    <div><span class="pg-impact__icon" aria-hidden="true">🧒</span><span><b>295</b><small>Children<br>for Sponsorship</small></span></div>
+    <div><span class="pg-impact__icon" aria-hidden="true">🌾</span><span><b>80</b><small>Rural Farmers<br>Reached</small></span></div>
+    <div><span class="pg-impact__icon" aria-hidden="true">💧</span><span><b>150</b><small>People<br>with Safe Water</small></span></div>
   </div>
-</section>
+</div>
 
-<!-- CTA -->
-<section class="section section--dark" style="text-align:center;">
-  <div class="container" style="max-width:600px;">
-    <h2>Want to Support Our Programs?</h2>
-    <p style="color:rgba(255,255,255,0.75);margin:16px 0 32px;font-size:16px;">Partner with us, volunteer your skills, or simply reach out to learn more about how you can contribute to transforming lives in Uganda.</p>
-    <a href="contact.html" class="btn btn-primary">Contact Us Today</a>
+<main class="container">
+  <div class="pg-heading"><h2>Our Programmes</h2></div>
+
+  <div class="pg-group">
+    <span class="pg-label">Ongoing Programmes</span>
+    <em>Making a difference today</em>
+  </div>
+  <div class="pg-grid pg-grid--3">
+        <article class="pg-card" id="education">
+          <div class="pg-card__img"><img src="assets/program1-1.jpg" alt="Pupils cheering in front of their school" style="object-position:50% 55%" loading="lazy"></div>
+          <div class="pg-card__body">
+            <h3>Child Sponsorship and Educational Advancement</h3>
+            <p>Help a child stay in school and build a brighter future.</p>
+            <span class="pg-pill">👨‍👩‍👧 295 children</span>
+            <a class="pg-more" href="program-details.html#sponsorship">Learn More <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="pg-card">
+          <div class="pg-card__img"><img src="assets/program2-3.jpg" alt="A farmer in his vegetable garden" style="object-position:45% 40%" loading="lazy"></div>
+          <div class="pg-card__body">
+            <h3>Agricultural Entrepreneurship and Rural Livelihoods</h3>
+            <p>Strengthening rural livelihoods through sustainable farming.</p>
+            <span class="pg-pill">🌱 80 farmers</span>
+            <a class="pg-more" href="program-details.html#agri">Learn More <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="pg-card">
+          <div class="pg-card__img"><img src="assets/program4-2.jpg" alt="Installing a borehole pump" style="object-position:50% 45%" loading="lazy"></div>
+          <div class="pg-card__body">
+            <h3>Borehole Drilling and Water Rehabilitation</h3>
+            <p>Access to safe and reliable water for healthier communities.</p>
+            <span class="pg-pill">💧 150 people</span>
+            <a class="pg-more" href="program-details.html#water">Learn More <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+  </div>
+
+  <div class="pg-group" style="margin-top:48px;">
+    <span class="pg-label pg-label--navy">Upcoming Programmes</span>
+    <em>Our planned initiatives for greater impact</em>
+  </div>
+  <div class="pg-grid pg-grid--4">
+        <article class="pg-card" id="health">
+          <div class="pg-card__img"><img src="assets/program1-3.jpg" alt="School Mental Health and Child Protection" style="object-position:35% 50%" loading="lazy"></div>
+          <div class="pg-card__body">
+            <h3>School Mental Health and Child Protection</h3>
+            <span class="pg-pill pg-pill--navy">Target: 3,500 children</span>
+            <a class="pg-more" href="program-details.html#safeguarding">Learn More <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="pg-card">
+          <div class="pg-card__img"><img src="assets/program1-2.jpg" alt="Menstrual Health, Hygiene and Girls’ Dignity" style="object-position:70% 50%" loading="lazy"></div>
+          <div class="pg-card__body">
+            <h3>Menstrual Health, Hygiene and Girls’ Dignity</h3>
+            <span class="pg-pill pg-pill--navy">Target: 2,000 girls</span>
+            <a class="pg-more" href="program-details.html#mhm">Learn More <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="pg-card">
+          <div class="pg-card__img"><img src="assets/program3-1.jpg" alt="AgriSTEM in Schools" style="object-position:50% 55%" loading="lazy"></div>
+          <div class="pg-card__body">
+            <h3>AgriSTEM in Schools</h3>
+            <span class="pg-pill pg-pill--navy">Target: 1,000 learners, 10 schools</span>
+            <a class="pg-more" href="program-details.html#agristem">Learn More <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="pg-card">
+          <div class="pg-card__img"><img src="assets/program1-1.jpg" alt="Disability Inclusion and Special Needs Education" style="object-position:20% 60%" loading="lazy"></div>
+          <div class="pg-card__body">
+            <h3>Disability Inclusion and Special Needs Education</h3>
+            <span class="pg-pill pg-pill--navy">Target: 200 children, 5 schools</span>
+            <a class="pg-more" href="program-details.html#disability-inclusion">Learn More <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="pg-card">
+          <div class="pg-card__img"><img src="assets/program3-3.jpg" alt="Child Protection and Family Strengthening" style="object-position:50% 48%" loading="lazy"></div>
+          <div class="pg-card__body">
+            <h3>Child Protection and Family Strengthening</h3>
+            <span class="pg-pill pg-pill--navy">Target: 300 children, 200 caregivers</span>
+            <a class="pg-more" href="program-details.html#family">Learn More <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="pg-card" id="youth">
+          <div class="pg-card__img"><img src="assets/program2-1.jpg" alt="Youth Skills Development and Employment" style="object-position:30% 62%" loading="lazy"></div>
+          <div class="pg-card__body">
+            <h3>Youth Skills Development and Employment</h3>
+            <span class="pg-pill pg-pill--navy">Target: 300 young people</span>
+            <a class="pg-more" href="program-details.html#youth-skills">Learn More <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="pg-card">
+          <div class="pg-card__img"><img src="assets/program3-2.jpg" alt="Women Economic Empowerment" style="object-position:50% 45%" loading="lazy"></div>
+          <div class="pg-card__body">
+            <h3>Women Economic Empowerment</h3>
+            <span class="pg-pill pg-pill--navy">Target: 200 women</span>
+            <a class="pg-more" href="program-details.html#women">Learn More <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="pg-card">
+          <div class="pg-card__img"><img src="assets/program4-1.jpg" alt="Food Security and Climate-Smart Agriculture" style="object-position:50% 62%" loading="lazy"></div>
+          <div class="pg-card__body">
+            <h3>Food Security and Climate-Smart Agriculture</h3>
+            <span class="pg-pill pg-pill--navy">Target: 300 farming households</span>
+            <a class="pg-more" href="program-details.html#food-security">Learn More <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="pg-card" id="environment">
+          <div class="pg-card__img"><img src="assets/program2-3.jpg" alt="Climate Change Adaptation and Tree Restoration" style="object-position:50% 70%" loading="lazy"></div>
+          <div class="pg-card__body">
+            <h3>Climate Change Adaptation and Tree Restoration</h3>
+            <span class="pg-pill pg-pill--navy">Target: 500 households, 10,000 seedlings</span>
+            <a class="pg-more" href="program-details.html#climate">Learn More <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="pg-card">
+          <div class="pg-card__img"><img src="assets/program4-3.jpg" alt="Community Sanitation and Hygiene Improvement" style="object-position:50% 55%" loading="lazy"></div>
+          <div class="pg-card__body">
+            <h3>Community Sanitation and Hygiene Improvement</h3>
+            <span class="pg-pill pg-pill--navy">Target: 500 households, 5 schools</span>
+            <a class="pg-more" href="program-details.html#sanitation">Learn More <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="pg-card">
+          <div class="pg-card__img"><img src="assets/program2-2.jpg" alt="Environmental Innovation and Household Economic Resilience" style="object-position:50% 55%" loading="lazy"></div>
+          <div class="pg-card__body">
+            <h3>Environmental Innovation and Household Economic Resilience</h3>
+            <span class="pg-pill pg-pill--navy">Target: 150 households</span>
+            <a class="pg-more" href="program-details.html#innovation">Learn More <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="pg-card">
+          <div class="pg-card__img"><img src="assets/program3-3.jpg" alt="Community-Based Disability Rehabilitation and Support" style="object-position:20% 70%" loading="lazy"></div>
+          <div class="pg-card__body">
+            <h3>Community-Based Disability Rehabilitation and Support</h3>
+            <span class="pg-pill pg-pill--navy">Target: 100 children, 100 caregivers</span>
+            <a class="pg-more" href="program-details.html#cbr">Learn More <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+  </div>
+</main>
+
+<section class="pg-cta">
+  <div class="container pg-cta__in">
+    <span class="pg-cta__icon" aria-hidden="true">👥</span>
+    <div class="pg-cta__txt">
+      <h2>Together, We Can Wipe the Tears of Africa.</h2>
+      <p>Join us in creating opportunities, restoring dignity and building sustainable futures.</p>
+    </div>
+    <a href="donate.html" class="btn">Get Involved Today →</a>
   </div>
 </section>
 
 <script src="shared.js"></script>
-<script>
-  /* Program photo sliders: arrows, dots, swipe, autoplay (pauses on hover/touch) */
-  document.querySelectorAll('.slider').forEach(function (slider) {
-    var track = slider.querySelector('.slider__track');
-    var slides = slider.querySelectorAll('.slider__slide');
-    var dotsWrap = slider.querySelector('.slider__dots');
-    var count = slides.length, index = 0, timer = null, startX = null;
-
-    slides.forEach(function (_, i) {
-      var d = document.createElement('button');
-      d.type = 'button';
-      d.className = 'slider__dot';
-      d.setAttribute('aria-label', 'Go to photo ' + (i + 1));
-      d.addEventListener('click', function () { go(i); restart(); });
-      dotsWrap.appendChild(d);
-    });
-    var dots = dotsWrap.children;
-
-    function go(i) {
-      index = (i + count) % count;
-      track.style.transform = 'translateX(-' + (index * 100) + '%)';
-      for (var k = 0; k < dots.length; k++) dots[k].classList.toggle('is-active', k === index);
-    }
-    function start() {
-      if (count > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-        timer = setInterval(function () { go(index + 1); }, 4500);
-    }
-    function stop() { clearInterval(timer); }
-    function restart() { stop(); start(); }
-
-    slider.querySelector('.slider__btn--prev').addEventListener('click', function () { go(index - 1); restart(); });
-    slider.querySelector('.slider__btn--next').addEventListener('click', function () { go(index + 1); restart(); });
-    slider.addEventListener('mouseenter', stop);
-    slider.addEventListener('mouseleave', start);
-    slider.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; stop(); }, { passive: true });
-    slider.addEventListener('touchend', function (e) {
-      if (startX !== null) {
-        var dx = e.changedTouches[0].clientX - startX;
-        if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
-        startX = null;
-      }
-      start();
-    });
-
-    if (count <= 1) { slider.querySelectorAll('.slider__btn,.slider__dots').forEach(function (n) { n.style.display = 'none'; }); }
-    go(0);
-    start();
-  });
-</script>
 </body>
 </html>
