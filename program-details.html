@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programme Details — Absterge Lacrimas Africa Uganda Limited</title>
+  <link rel="stylesheet" href="main.css">
+  <style>
+    /* ===== Programme details ===== */
+    [id] { scroll-margin-top: 96px; }
+    .dt-crumb { font-size: 14px; color: #666; padding: 14px 0; }
+    .dt-crumb a:hover { color: var(--green); text-decoration: underline; }
+
+    .dt-hero { background: var(--navy); color: var(--white); }
+    .dt-hero .container { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); gap: 48px; align-items: center; padding-top: 56px; padding-bottom: 110px; }
+    .dt-eyebrow { font-weight: 600; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+    .dt-hero h1 { color: var(--white); font-size: clamp(34px,5.4vw,56px); margin: 14px 0 18px; }
+    .dt-hero p.lead { font-size: 18px; color: rgba(255,255,255,.8); max-width: 520px; }
+    .dt-acts { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .dt-photo { border-radius: 14px; overflow: hidden; aspect-ratio: 10/7; box-shadow: 0 18px 40px -20px rgba(4,16,30,.7); background: #0f2040; }
+    .dt-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .dt-stats { margin-top: -64px; position: relative; z-index: 2; }
+    .dt-stats__grid { background: var(--white); border-radius: 12px; box-shadow: 0 16px 36px -22px rgba(10,30,60,.45); display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); overflow: hidden; }
+    .dt-stat { padding: 22px 18px; border-top: 4px solid var(--green); min-width: 0; }
+    .dt-stat.soon { border-top-color: var(--gold); }
+    .dt-stat:not(:first-child) { border-left: 1px solid #eee6d6; }
+    .dt-stat i { display: block; font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--green); margin-bottom: 10px; }
+    .dt-stat.soon i { color: #9a6a00; }
+    .dt-stat b { display: block; font-family: 'Playfair Display', serif; font-size: clamp(28px,3.2vw,38px); color: var(--navy); line-height: 1; }
+    .dt-stat span { display: block; font-size: 13.5px; color: #666; margin-top: 8px; line-height: 1.35; }
+
+    .dt-sec { padding: 72px 0; }
+    .dt-sec--white { background: var(--white); }
+    .dt-head { max-width: 680px; margin-bottom: 36px; }
+    .dt-head .dt-eyebrow { color: var(--green); }
+    .dt-head h2 { font-size: clamp(28px,4vw,40px); margin: 10px 0 12px; }
+    .dt-head p { color: #555; }
+
+    .dt-prog { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 56px; align-items: center; padding: 36px 0; }
+    .dt-prog + .dt-prog { border-top: 1px solid #ece4d3; }
+    .dt-prog:nth-of-type(even) .dt-media { order: 2; }
+    .dt-chip { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; background: var(--light-g); color: var(--green); }
+    .dt-chip.soon { background: var(--gold); color: var(--navy); }
+    .dt-prog h3 { font-size: clamp(24px,3vw,32px); margin: 14px 0 6px; }
+    .dt-tag { font-family: 'Playfair Display', serif; font-style: italic; font-size: 18px; color: var(--green); margin-bottom: 14px; }
+    .dt-d { color: #555; }
+    .dt-pts { margin: 18px 0 0; display: grid; gap: 8px; }
+    .dt-pts li { position: relative; padding-left: 28px; }
+    .dt-pts li::before { content: ""; position: absolute; left: 6px; top: .45em; width: 6px; height: 11px; border: solid var(--green); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+    .dt-metric { display: flex; align-items: center; gap: 18px; margin-top: 26px; padding-top: 22px; border-top: 1px solid #ece4d3; }
+    .dt-ring { position: relative; flex: none; width: 84px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--green) calc(var(--p) * 1%), #e4ddcc 0); }
+    .dt-ring::before { content: ""; position: absolute; inset: 10px; border-radius: 50%; background: var(--white); }
+    .dt-ring span { position: relative; font-weight: 700; font-size: 16px; color: var(--navy); }
+    .dt-metric b { display: block; font-family: 'Playfair Display', serif; font-size: 36px; line-height: 1; color: var(--navy); }
+    .dt-metric small { display: block; color: #666; font-size: 14px; margin-top: 6px; line-height: 1.35; }
+    .dt-ask { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; background: rgba(244,169,0,.14); border-left: 4px solid var(--gold); padding: 14px 18px; border-radius: 0 8px 8px 0; }
+    .dt-ask p { flex: 1 1 220px; font-weight: 500; }
+    .dt-ask .btn { padding: 10px 20px; font-size: 14px; }
+
+    .dt-cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
+    .dt-card { background: var(--white); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); border: 1px solid #efe7d6; }
+    .dt-card__img { aspect-ratio: 16/10; overflow: hidden; background: var(--navy); }
+    .dt-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dt-card__txt { padding: 22px 22px 24px; display: flex; flex-direction: column; flex: 1; min-width: 0; }
+    .dt-card h3 { font-size: 21px; margin: 12px 0 4px; }
+    .dt-card .dt-tag { font-size: 16px; margin-bottom: 10px; }
+    .dt-card .dt-d { font-size: 15px; margin-bottom: 18px; }
+    .dt-card .dt-metric { margin-top: auto; padding-top: 16px; gap: 22px; flex-wrap: wrap; }
+    .dt-card .dt-metric b { font-size: 30px; }
+    .dt-card .dt-metric small { font-size: 13px; margin-top: 4px; }
+
+    .dt-donate { background: var(--navy); color: var(--white); }
+    .dt-donate .container { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 48px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
+    .dt-donate h2 { color: var(--white); font-size: clamp(28px,4vw,42px); margin: 12px 0 16px; }
+    .dt-donate p { color: rgba(255,255,255,.78); max-width: 520px; }
+    .dt-ways { display: grid; gap: 12px; }
+    .dt-way { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 10px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); transition: background .2s; }
+    .dt-way:hover { background: rgba(255,255,255,.14); }
+    .dt-way b { display: block; font-family: 'Playfair Display', serif; font-size: 20px; }
+    .dt-way small { display: block; color: rgba(255,255,255,.7); font-size: 14px; line-height: 1.4; }
+    .dt-way em { font-style: normal; font-weight: 600; color: var(--gold); white-space: nowrap; }
+
+    /* photo slider */
+    .dt-media { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 10/7; box-shadow: var(--shadow); background: var(--navy); }
+    .slider { position: relative; width: 100%; height: 100%; overflow: hidden; touch-action: pan-y; }
+    .slider__track { display: flex; height: 100%; transition: transform .6s ease; }
+    .slider__slide { flex: 0 0 100%; height: 100%; overflow: hidden; }
+    .slider__slide img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
+    .slider__btn { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border: none; border-radius: 50%; background: rgba(26,45,90,.65); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .25s, background .25s; z-index: 2; }
+    .slider:hover .slider__btn, .slider__btn:focus-visible { opacity: 1; }
+    .slider__btn:hover { background: var(--gold); color: var(--navy); }
+    .slider__btn--prev { left: 12px; } .slider__btn--next { right: 12px; }
+    .slider__dots { position: absolute; bottom: 12px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; z-index: 2; }
+    .slider__dot { width: 10px; height: 10px; padding: 0; border: none; border-radius: 50%; background: rgba(255,255,255,.55); cursor: pointer; transition: background .25s, transform .25s; }
+    .slider__dot.is-active { background: var(--gold); transform: scale(1.25); }
+
+    @media (max-width: 900px) {
+      .dt-hero .container, .dt-donate .container, .dt-prog { grid-template-columns: minmax(0,1fr); gap: 28px; }
+      .dt-hero .container { padding-top: 40px; padding-bottom: 96px; }
+      .dt-prog:nth-of-type(even) .dt-media { order: 0; }
+      .dt-stats__grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .dt-stat:nth-child(4) { border-left: 0; }
+      .dt-cards { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .dt-sec { padding: 52px 0; }
+      .slider__btn { opacity: 1; width: 34px; height: 34px; }
+    }
+    @media (max-width: 600px) {
+      .dt-stats__grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .dt-stat:nth-child(odd) { border-left: 0; }
+      .dt-stat:nth-child(even) { border-left: 1px solid #eee6d6; }
+      .dt-cards { grid-template-columns: minmax(0,1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) { .slider__track { transition: none; } }
+  </style>
+</head>
+<body>
+
+<!-- Navbar injected by shared.js -->
+
+<div class="container dt-crumb"><a href="index.html">Home</a> › <a href="programs.html">Programmes</a> › Programme details</div>
+
+<div class="dt-hero">
+  <div class="container">
+    <div>
+      <div class="dt-eyebrow">Absterge Lacrimas Africa Uganda</div>
+      <h1>Programmes that give children a future.</h1>
+      <p class="lead">Child sponsorship, farming enterprise and clean water are changing lives in northern Uganda today. Twelve more programmes are planned next, from child safeguarding to climate-smart farming.</p>
+      <div class="dt-acts">
+        <a class="btn btn-primary" href="donate.html">Sponsor a child</a>
+        <a class="btn btn-outline" href="#ongoing">See our programmes</a>
+      </div>
+    </div>
+    <div class="dt-photo"><img src="assets/program1-3.jpg" alt="Pupils and a facilitator celebrating together" style="object-position:40% 50%"></div>
+  </div>
+</div>
+
+<div class="container dt-stats">
+  <div class="dt-stats__grid">
+    <div class="dt-stat"><i>Ongoing</i><b>295</b><span>children in the sponsorship program</span></div>
+    <div class="dt-stat"><i>Ongoing</i><b>80</b><span>rural farmers in agri-entrepreneurship</span></div>
+    <div class="dt-stat"><i>Ongoing</i><b>150</b><span>people reached with safe water</span></div>
+    <div class="dt-stat soon"><i>Starting soon</i><b>3,500</b><span>children to reach in primary schools</span></div>
+    <div class="dt-stat soon"><i>Starting soon</i><b>2,000</b><span>girls to reach with menstrual hygiene</span></div>
+    <div class="dt-stat soon"><i>Starting soon</i><b>10,000</b><span>tree seedlings to plant</span></div>
+  </div>
+</div>
+
+<section class="dt-sec dt-sec--white" id="ongoing" style="margin-top:72px">
+  <div class="container">
+    <div class="dt-head">
+      <div class="dt-eyebrow">Running now</div>
+      <h2>Ongoing programmes</h2>
+      <p>Three programmes are already changing lives. The ring on each programme shows its share of the 525 people reached so far across all three.</p>
+    </div>
+    <article class="dt-prog" id="sponsorship">
+      <div class="dt-media">
+        <div class="slider" aria-roledescription="carousel" aria-label="Child Sponsorship Program photos">
+          <div class="slider__track">
+            <div class="slider__slide"><img src="assets/program1-1.jpg" alt="Pupils cheering in front of their school" style="object-position:50% 55%" loading="lazy"></div>
+            <div class="slider__slide"><img src="assets/program1-2.jpg" alt="Children waving outside a classroom block" style="object-position:50% 45%" loading="lazy"></div>
+            <div class="slider__slide"><img src="assets/program1-3.jpg" alt="A facilitator with a school full of excited pupils" style="object-position:40% 50%" loading="lazy"></div>
+          </div>
+          <button class="slider__btn slider__btn--prev" type="button" aria-label="Previous photo">&#8249;</button>
+          <button class="slider__btn slider__btn--next" type="button" aria-label="Next photo">&#8250;</button>
+          <div class="slider__dots"></div>
+        </div>
+      </div>
+      <div>
+        <span class="dt-chip">Ongoing</span>
+        <h3>Child Sponsorship Program</h3>
+        <div class="dt-tag">Every child counts</div>
+        <p class="dt-d">A sponsor gives a child the chance to stay in school and grow up safe, healthy and hopeful. Our sponsorship program sits inside our wider work on child education, learning and protection.</p>
+        <ul class="dt-pts"><li>Quality education support</li><li>Child protection systems</li><li>AgriSTEM learning</li></ul>
+        <div class="dt-metric"><div class="dt-ring" style="--p:56"><span>56%</span></div><div><b>295</b><small>children reached<br>56% of current reach</small></div></div>
+        <div class="dt-ask"><p>More children are waiting for a sponsor.</p><a class="btn btn-primary" href="donate.html">Sponsor a child</a></div>
+      </div>
+    </article>
+    <article class="dt-prog" id="agri">
+      <div class="dt-media">
+        <div class="slider" aria-roledescription="carousel" aria-label="Agri-Entrepreneurship Program photos">
+          <div class="slider__track">
+            <div class="slider__slide"><img src="assets/program2-3.jpg" alt="A farmer in his vegetable garden" style="object-position:45% 40%" loading="lazy"></div>
+            <div class="slider__slide"><img src="assets/program4-1.jpg" alt="Cabbage garden mulched with straw" style="object-position:50% 60%" loading="lazy"></div>
+            <div class="slider__slide"><img src="assets/program3-1.jpg" alt="Community members preparing a garden bed" style="object-position:50% 55%" loading="lazy"></div>
+          </div>
+          <button class="slider__btn slider__btn--prev" type="button" aria-label="Previous photo">&#8249;</button>
+          <button class="slider__btn slider__btn--next" type="button" aria-label="Next photo">&#8250;</button>
+          <div class="slider__dots"></div>
+        </div>
+      </div>
+      <div>
+        <span class="dt-chip">Ongoing</span>
+        <h3>Agri-Entrepreneurship Program</h3>
+        <div class="dt-tag">From harvest to market</div>
+        <p class="dt-d">We equip rural farmers with the skills to farm smarter, earn more and build resilient livelihoods, turning small plots into small businesses.</p>
+        <ul class="dt-pts"><li>Entrepreneurship and financial literacy</li><li>Climate-smart farming</li><li>Food security for rural households</li></ul>
+        <div class="dt-metric"><div class="dt-ring" style="--p:15"><span>15%</span></div><div><b>80</b><small>rural farmers reached<br>15% of current reach</small></div></div>
+      </div>
+    </article>
+    <article class="dt-prog" id="water">
+      <div class="dt-media">
+        <div class="slider" aria-roledescription="carousel" aria-label="Borehole Drilling and Water Rehabilitation photos">
+          <div class="slider__track">
+            <div class="slider__slide"><img src="assets/program4-2.jpg" alt="Installing a borehole pump" style="object-position:50% 45%" loading="lazy"></div>
+            <div class="slider__slide"><img src="assets/program4-3.jpg" alt="Constructing a protected water point" style="object-position:50% 55%" loading="lazy"></div>
+          </div>
+          <button class="slider__btn slider__btn--prev" type="button" aria-label="Previous photo">&#8249;</button>
+          <button class="slider__btn slider__btn--next" type="button" aria-label="Next photo">&#8250;</button>
+          <div class="slider__dots"></div>
+        </div>
+      </div>
+      <div>
+        <span class="dt-chip">Ongoing</span>
+        <h3>Borehole Drilling and Water Rehabilitation</h3>
+        <div class="dt-tag">Clean water within reach</div>
+        <p class="dt-d">Safe water close to home means healthier families and more time for school, work and play. We drill new boreholes and restore broken water points as part of our water, sanitation and hygiene work.</p>
+        <ul class="dt-pts"><li>New borehole drilling</li><li>Rehabilitation of water points</li><li>Water, sanitation and hygiene (WASH)</li></ul>
+        <div class="dt-metric"><div class="dt-ring" style="--p:29"><span>29%</span></div><div><b>150</b><small>people reached<br>29% of current reach</small></div></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="dt-sec" id="upcoming">
+  <div class="container">
+    <div class="dt-head">
+      <div class="dt-eyebrow">Starting soon</div>
+      <h2>Upcoming programmes</h2>
+      <p>Twelve planned initiatives for greater impact, each with a clear target for the people and places we aim to reach.</p>
+    </div>
+    <div class="dt-cards">
+      <article class="dt-card" id="safeguarding">
+        <div class="dt-card__img"><img src="assets/program1-3.jpg" alt="Mental Health and Child Safeguarding in Primary Schools" style="object-position:35% 50%" loading="lazy"></div>
+        <div class="dt-card__txt">
+          <span class="dt-chip soon" style="width:max-content">Starting soon</span>
+          <h3>Mental Health and Child Safeguarding in Primary Schools</h3>
+          <div class="dt-tag">Safe to learn</div>
+          <p class="dt-d">A school should be a place where every child feels safe, heard and supported. This program brings mental health support and child safeguarding into primary schools.</p>
+          <div class="dt-metric"><div><b>3,500</b><small>children targeted</small></div></div>
+        </div>
+      </article>
+      <article class="dt-card" id="mhm">
+        <div class="dt-card__img"><img src="assets/program1-2.jpg" alt="Menstrual Health, Hygiene and Girls’ Dignity" style="object-position:70% 50%" loading="lazy"></div>
+        <div class="dt-card__txt">
+          <span class="dt-chip soon" style="width:max-content">Starting soon</span>
+          <h3>Menstrual Health, Hygiene and Girls’ Dignity</h3>
+          <div class="dt-tag">Dignity in every cycle</div>
+          <p class="dt-d">No girl should miss school because of her period. We are bringing hygiene education and support to girls so they can learn with confidence every day.</p>
+          <div class="dt-metric"><div><b>2,000</b><small>girls targeted</small></div></div>
+        </div>
+      </article>
+      <article class="dt-card" id="agristem">
+        <div class="dt-card__img"><img src="assets/program3-1.jpg" alt="AgriSTEM in Schools" style="object-position:50% 55%" loading="lazy"></div>
+        <div class="dt-card__txt">
+          <span class="dt-chip soon" style="width:max-content">Starting soon</span>
+          <h3>AgriSTEM in Schools</h3>
+          <div class="dt-tag">Learning that grows</div>
+          <p class="dt-d">Learners explore science, technology and farming through hands-on school gardens, building practical skills and curiosity.</p>
+          <div class="dt-metric"><div><b>1,000</b><small>learners targeted</small></div><div><b>10</b><small>schools</small></div></div>
+        </div>
+      </article>
+      <article class="dt-card" id="disability-inclusion">
+        <div class="dt-card__img"><img src="assets/program1-1.jpg" alt="Disability Inclusion and Special Needs Education" style="object-position:20% 60%" loading="lazy"></div>
+        <div class="dt-card__txt">
+          <span class="dt-chip soon" style="width:max-content">Starting soon</span>
+          <h3>Disability Inclusion and Special Needs Education</h3>
+          <div class="dt-tag">Every learner belongs</div>
+          <p class="dt-d">We support children with disabilities to access learning through inclusive classrooms, practical support and greater awareness among teachers and families.</p>
+          <div class="dt-metric"><div><b>200</b><small>children targeted</small></div><div><b>5</b><small>schools</small></div></div>
+        </div>
+      </article>
+      <article class="dt-card" id="family">
+        <div class="dt-card__img"><img src="assets/program3-3.jpg" alt="Child Protection and Family Strengthening" style="object-position:50% 48%" loading="lazy"></div>
+        <div class="dt-card__txt">
+          <span class="dt-chip soon" style="width:max-content">Starting soon</span>
+          <h3>Child Protection and Family Strengthening</h3>
+          <div class="dt-tag">Strong families, safe children</div>
+          <p class="dt-d">We work with caregivers to strengthen households and protect children from harm, so every child grows up in a safe and supportive home.</p>
+          <div class="dt-metric"><div><b>300</b><small>children targeted</small></div><div><b>200</b><small>caregivers</small></div></div>
+        </div>
+      </article>
+      <article class="dt-card" id="youth-skills">
+        <div class="dt-card__img"><img src="assets/program2-1.jpg" alt="Youth Skills Development and Employment" style="object-position:30% 62%" loading="lazy"></div>
+        <div class="dt-card__txt">
+          <span class="dt-chip soon" style="width:max-content">Starting soon</span>
+          <h3>Youth Skills Development and Employment</h3>
+          <div class="dt-tag">Skills for the future</div>
+          <p class="dt-d">Young people gain practical, job-ready skills and the support they need to find work or start small businesses of their own.</p>
+          <div class="dt-metric"><div><b>300</b><small>young people targeted</small></div></div>
+        </div>
+      </article>
+      <article class="dt-card" id="women">
+        <div class="dt-card__img"><img src="assets/program3-2.jpg" alt="Women Economic Empowerment" style="object-position:50% 45%" loading="lazy"></div>
+        <div class="dt-card__txt">
+          <span class="dt-chip soon" style="width:max-content">Starting soon</span>
+          <h3>Women Economic Empowerment</h3>
+          <div class="dt-tag">Her success lifts the community</div>
+          <p class="dt-d">Women receive training, savings support and business skills to earn an income and build stronger, more secure households.</p>
+          <div class="dt-metric"><div><b>200</b><small>women targeted</small></div></div>
+        </div>
+      </article>
+      <article class="dt-card" id="food-security">
+        <div class="dt-card__img"><img src="assets/program4-1.jpg" alt="Food Security and Climate-Smart Agriculture" style="object-position:50% 62%" loading="lazy"></div>
+        <div class="dt-card__txt">
+          <span class="dt-chip soon" style="width:max-content">Starting soon</span>
+          <h3>Food Security and Climate-Smart Agriculture</h3>
+          <div class="dt-tag">Growing more, wasting less</div>
+          <p class="dt-d">Farming households learn climate-smart practices that protect their soil and harvests, so families have enough to eat through every season.</p>
+          <div class="dt-metric"><div><b>300</b><small>farming households targeted</small></div></div>
+        </div>
+      </article>
+      <article class="dt-card" id="climate">
+        <div class="dt-card__img"><img src="assets/program2-3.jpg" alt="Climate Change Adaptation and Tree Restoration" style="object-position:50% 70%" loading="lazy"></div>
+        <div class="dt-card__txt">
+          <span class="dt-chip soon" style="width:max-content">Starting soon</span>
+          <h3>Climate Change Adaptation and Tree Restoration</h3>
+          <div class="dt-tag">Plant today, protect tomorrow</div>
+          <p class="dt-d">Households and schools plant and care for trees, restoring the land and helping communities adapt to a changing climate.</p>
+          <div class="dt-metric"><div><b>500</b><small>households targeted</small></div><div><b>10,000</b><small>seedlings</small></div></div>
+        </div>
+      </article>
+      <article class="dt-card" id="sanitation">
+        <div class="dt-card__img"><img src="assets/program4-3.jpg" alt="Community Sanitation and Hygiene Improvement" style="object-position:50% 55%" loading="lazy"></div>
+        <div class="dt-card__txt">
+          <span class="dt-chip soon" style="width:max-content">Starting soon</span>
+          <h3>Community Sanitation and Hygiene Improvement</h3>
+          <div class="dt-tag">Clean habits, healthy homes</div>
+          <p class="dt-d">We promote sanitation and hygiene in homes and schools, helping prevent disease and keeping children healthy and in class.</p>
+          <div class="dt-metric"><div><b>500</b><small>households targeted</small></div><div><b>5</b><small>schools</small></div></div>
+        </div>
+      </article>
+      <article class="dt-card" id="innovation">
+        <div class="dt-card__img"><img src="assets/program2-2.jpg" alt="Environmental Innovation and Household Economic Resilience" style="object-position:50% 55%" loading="lazy"></div>
+        <div class="dt-card__txt">
+          <span class="dt-chip soon" style="width:max-content">Starting soon</span>
+          <h3>Environmental Innovation and Household Economic Resilience</h3>
+          <div class="dt-tag">Green homes, resilient families</div>
+          <p class="dt-d">Households adopt practical, climate-smart innovations that protect the environment and strengthen family livelihoods.</p>
+          <div class="dt-metric"><div><b>150</b><small>households targeted</small></div></div>
+        </div>
+      </article>
+      <article class="dt-card" id="cbr">
+        <div class="dt-card__img"><img src="assets/program3-3.jpg" alt="Community-Based Disability Rehabilitation and Support" style="object-position:20% 70%" loading="lazy"></div>
+        <div class="dt-card__txt">
+          <span class="dt-chip soon" style="width:max-content">Starting soon</span>
+          <h3>Community-Based Disability Rehabilitation and Support</h3>
+          <div class="dt-tag">Support close to home</div>
+          <p class="dt-d">We bring rehabilitation support and guidance to children with disabilities and their caregivers, right where they live.</p>
+          <div class="dt-metric"><div><b>100</b><small>children targeted</small></div><div><b>100</b><small>caregivers</small></div></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="dt-donate" id="give">
+  <div class="container">
+    <div>
+      <div class="dt-eyebrow">Join us</div>
+      <h2>More children need a sponsor. You can be one.</h2>
+      <p>Your support keeps children in school, brings clean water to families and starts our next programmes. Tell us how you would like to help and our team will get in touch.</p>
+    </div>
+    <div class="dt-ways">
+      <a class="dt-way" href="donate.html"><span><b>Sponsor a child</b><small>Support a child through school</small></span><em>Get started</em></a>
+      <a class="dt-way" href="donate.html"><span><b>Fund clean water</b><small>Boreholes and water rehabilitation</small></span><em>Give</em></a>
+      <a class="dt-way" href="contact.html"><span><b>Partner with us</b><small>Schools, businesses and organisations</small></span><em>Talk to us</em></a>
+    </div>
+  </div>
+</section>
+
+<script src="shared.js"></script>
+<script>
+  /* Photo sliders: arrows, dots, swipe, autoplay (pauses on hover/touch) */
+  document.querySelectorAll('.slider').forEach(function (slider) {
+    var track = slider.querySelector('.slider__track');
+    var slides = slider.querySelectorAll('.slider__slide');
+    var dotsWrap = slider.querySelector('.slider__dots');
+    var count = slides.length, index = 0, timer = null, startX = null;
+    slides.forEach(function (_, i) {
+      var d = document.createElement('button');
+      d.type = 'button'; d.className = 'slider__dot';
+      d.setAttribute('aria-label', 'Go to photo ' + (i + 1));
+      d.addEventListener('click', function () { go(i); restart(); });
+      dotsWrap.appendChild(d);
+    });
+    var dots = dotsWrap.children;
+    function go(i) {
+      index = (i + count) % count;
+      track.style.transform = 'translateX(-' + (index * 100) + '%)';
+      for (var k = 0; k < dots.length; k++) dots[k].classList.toggle('is-active', k === index);
+    }
+    function start() {
+      if (count > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+        timer = setInterval(function () { go(index + 1); }, 4500);
+    }
+    function stop() { clearInterval(timer); }
+    function restart() { stop(); start(); }
+    slider.querySelector('.slider__btn--prev').addEventListener('click', function () { go(index - 1); restart(); });
+    slider.querySelector('.slider__btn--next').addEventListener('click', function () { go(index + 1); restart(); });
+    slider.addEventListener('mouseenter', stop);
+    slider.addEventListener('mouseleave', start);
+    slider.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; stop(); }, { passive: true });
+    slider.addEventListener('touchend', function (e) {
+      if (startX !== null) {
+        var dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+        startX = null;
+      }
+      start();
+    });
+    go(0); start();
+  });
+</script>
+</body>
+</html>
