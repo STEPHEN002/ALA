@@ -77,7 +77,7 @@ function injectFooter() {
           </div>
           <div class="footer__contact">
             <h4>Contact Us</h4>
-            <p><span>📍</span> P.O Box 362020, Gulu City, Uganda</p>
+            <p><span>📍</span> Pader District,(Head Office)<br>P.O Box 362020, Gulu City, Uganda</p>
             <p><span>📞</span> +(256) 76 046 4746<br>+(256) 78 290 8747</p>
             <p><span>✉️</span> abstergelacrimasafrica.uganda@gmail.com</p>
           </div>
